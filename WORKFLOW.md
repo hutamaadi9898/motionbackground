@@ -1,12 +1,14 @@
 # Motion background ibadah dari konsep hingga toko Mayar
 
-**Panduan produksi v1 · Bahasa Indonesia · 24 Desember 2026**
+**Panduan produksi v1.1 · Bahasa Indonesia · 24 Desember 2026**
+
+[Panduan agen dan aturan produksi](AGENTS.md) · [Brief paket](templates/PACK-BRIEF.md) · [Laporan pengujian](templates/QA-REPORT.md)
 
 Bayangkan operator menerima aba-aba untuk mengulang chorus, lalu mendadak masuk ke doa. Ia harus bisa menahan visual selama apa pun, menaikkan energi tanpa memindahkan lirik, lalu kembali tenang tanpa layar berkedip. Itulah tes utama koleksi ini.
 
 **Satu paket berisi tepat 7 video 4K UHD (3840×2160)** untuk Intro, Verse, Chorus, Interlude, Bridge, Ending, dan Countdown sebelum ibadah. Keenam bagian lagu memakai satu dunia visual agar operator dapat berpindah sesuai aransemen. Countdown mengambil suasana yang sama dan menyisakan ruang untuk jam.
 
-**Usulan awal untuk diuji** — 5 loop masing-masing 24 detik, Ending sekali putar 12 detik, dan Countdown sekali putar 5 menit. Semua 30 fps, tanpa audio. Judul, durasi, mode putar, codec, dan harga uji merupakan pilihan produksi yang masih bisa disesuaikan.
+**Keenam bagian lagu, termasuk Ending, wajib seamless loop.** Hanya Countdown diputar sekali. Profil awal memakai loop 24 detik, Countdown 5 menit, 30 fps, tanpa audio. Judul, durasi, codec, dan harga uji dapat disesuaikan dalam brief.
 
 > **Tahap sekarang hanya dokumentasi.** Belum ada aset, kode produksi, frame, video, atau penawaran yang diterbitkan. Contoh prompt, kode, dan perintah di bawah untuk tahap produksi setelah disetujui. Alamat toko contoh memakai subdomain `myr.id` dari [Mayar](https://mayar.id/produk-digital).
 
@@ -73,9 +75,9 @@ Contoh koleksi **Sesudah Hujan** memakai satu lokasi, *Pelita di Serambi*. Pilih
 | 03 Chorus | Membuka ruang · 5 | Cahaya melebar ke dua sisi, tiga kelompok riak hingga 6 px dan aksen tembaga. Pertahankan kontras pusat. | Loop 00:24 | 720 |
 | 04 Interlude | Memberi jeda instrumental · 3 | Jejak tetes menyapu lantai secara diagonal, satu arah mengikuti perspektif. Beri ruang bila pemimpin mulai berbicara. | Loop 00:24 | 720 |
 | 05 Bridge | Membangun ketegangan · 4 | Sinar sempit bertingkat bergerak naik di sisi luar, lalu larut bergiliran. Bedakan arah vertikal dari lebar Chorus. | Loop 00:24 | 720 |
-| 06 Ending | Menutup lagu · 2→0 | Redakan hujan selama 6 detik, sisakan lampu hingga detik 9, lalu redup ke hitam selama 3 detik. Tahan frame terakhir. | Sekali 00:12 | 360 |
+| 06 Ending | Menutup lagu · 1 | Cahaya tembaga menetap di ambang pintu. Pantulan lebar mengalun perlahan, tanpa hujan depan, klimaks berulang, atau fade ke hitam. | Loop 00:24 | 720 |
 
-Total **7 file, 432 detik, 12.960 frame** bila masing-masing diputar sekali. Lima loop dapat ditahan atau diulang sebanyak yang diperlukan. Ending dipicu ketika penutup sudah pasti. Untuk vamp yang belum selesai, tahan Verse atau Intro sebelum memicu Ending. Nomor file menunjukkan urutan pada panel operator, bukan urutan lagu yang wajib diikuti.
+Total **7 file, 444 detik, 13.320 frame** bila masing-masing diputar sekali. Keenam loop dapat diulang selama diperlukan. Biarkan Ending berjalan selama doa atau pengulangan bagian penutup. Operator bisa kembali ke Chorus atau melakukan fade manual saat mendapat aba-aba. Nomor file menunjukkan urutan pada panel operator, bukan urutan lagu yang wajib diikuti.
 
 **Contoh pemakaian** — Countdown → Intro → Verse → Chorus → Verse → Chorus → Interlude → Bridge dua kali → Chorus → Ending. Mulai dengan dissolve 1,2 detik antarbagian lagu. Untuk Countdown, pindah tepat pada detik ke-300 ke Intro yang sudah dimuat. Hindari mengurangi waktu hitung karena transisi otomatis terlalu dini.
 
@@ -219,7 +221,7 @@ function renderFrame(i) {
 - Untuk hujan, hitung umur normal `u = fract(k × phase + offset)` dengan `k` bulat positif. Gunakan lintasan turun dengan percepatan wajar. Sembunyikan reset di balik batas gambar atau alpha nol dengan kurva lembut pada kedua ujung. Gunakan pergeseran fase per tetes.
 - Untuk kabut, sampel noise 4D pada `(x, y, r cos θ, r sin θ)`. Untuk jejak cahaya, evaluasi posisi pada fase sebelumnya secara analitis dengan modulo positif. Jangan menggambar jejak menggunakan sisa piksel frame sebelumnya.
 - Variasikan frekuensi 1, 2, dan 3 siklus per periode dengan fase awal berbeda. Hindari semua layer mencapai puncak bersamaan. Pada versi musikal 120 BPM, 12 birama 4/4 berdurasi 24 detik. Jangan menjanjikan sinkronisasi live tanpa sistem pemicu.
-- Intro boleh terus berulang selama musik pembuka. Ending memakai waktu absolut. Untuk durasi 360 frame, gunakan `i / 359` sebagai progres tertutup agar frame terakhir benar-benar hitam. Padamkan cahaya seluruh scene termasuk partikel dan pantulan. Matikan pengulangan di aplikasi untuk kedua klip sekali putar.
+- Gunakan fase periodik yang sama untuk Intro hingga Ending. Pada Ending, pertahankan cahaya dan gerak halus melintasi sambungan 719→0. Serahkan fade terakhir kepada operator di aplikasi pemutar.
 
 ### Countdown yang mengikuti waktu video
 
@@ -249,7 +251,7 @@ Pada waktu 05:00 berlalu, klip selesai. Tidak ada satu detik ekstra untuk 00:00.
 1. Buka halaman lokal di Chromium dengan dimensi target, skala perangkat 1, dan profil sRGB. Setel backing buffer kanvas sesuai dimensi output. Komposit akhir harus opak.
 2. Tunggu font, decoding gambar, upload tekstur dan kompilasi shader. Hentikan pekerjaan bila ada aset gagal atau konteks WebGL hilang. Pastikan kontrol dan simulasi lirik berada di luar kanvas ekspor.
 3. Gunakan pengendali Node seperti Playwright untuk memanggil fungsi per frame. Tunggu gambar selesai, baca kanvas segera dalam siklus gambar yang sama atau baca framebuffer khusus. Balik sumbu Y satu kali bila memakai pembacaan piksel WebGL mentah.
-4. Simpan PNG sRGB tanpa kehilangan kualitas, berurutan `000000.png` hingga `000719.png` untuk loop, `000359.png` untuk Ending, atau `008999.png` untuk Countdown. Tunggu penulisan selesai sebelum maju. Rekam hash konfigurasi dan versi aset. Lanjutkan pekerjaan terputus hanya bila hash cocok.
+4. Simpan PNG sRGB tanpa kehilangan kualitas, berurutan `000000.png` hingga `000719.png` untuk keenam loop atau `008999.png` untuk Countdown. Tunggu penulisan selesai sebelum maju. Rekam hash konfigurasi dan versi aset. Lanjutkan pekerjaan terputus hanya bila hash cocok.
 5. Periksa urutan acak, misalnya 350 → 1 → 350. Hasil 350 harus sama di lingkungan yang sama. Khusus loop, periksa juga fase 0 dan 1 tanpa memasukkan frame tes ke folder ekspor. Kerjakan satu video per folder bersih.
 6. Setelah produksi disetujui, mulai dengan delapan posisi merata dari Verse dan Chorus, kemudian uji kedua loop penuh di 4K. Satu urutan 720 frame UHD setara 23,89 GB RGBA mentah. Countdown sendiri mencapai 298,60 GB sebelum kompresi. Ukuran PNG aktual berbeda. Untuk ruang terbatas, proses per cue atau alirkan frame berurutan ke FFmpeg melalui pipe dengan backpressure. Jangan menyimpan semua frame di RAM.
 
@@ -278,8 +280,7 @@ set -euo pipefail
 cue="02_Verse"
 case "$cue" in
   00_Countdown) frames=9000; mode=Once ;;
-  01_Intro|02_Verse|03_Chorus|04_Interlude|05_Bridge) frames=720; mode=Loop ;;
-  06_Ending) frames=360; mode=Once ;;
+  01_Intro|02_Verse|03_Chorus|04_Interlude|05_Bridge|06_Ending) frames=720; mode=Loop ;;
   *) exit 2 ;;
 esac
 out="SH_${cue}_${mode}_4K30_v01.mp4"
@@ -323,12 +324,12 @@ ffmpeg -v error -xerror -i "$out" -map 0:v:0 -f null -
 | Pemeriksaan | Syarat lulus internal | Jika gagal |
 |---|---|---|
 | Struktur | Satu stream H.264, tanpa audio, dimensi target, SAR 1:1, progresif, yuv420p, tag BT.709 dan rentang tv, tanpa error decode | Perbaiki profil dan ekspor ulang dari sumber |
-| Waktu | 30/1 untuk semua video. Cocokkan 720, 360 atau 9.000 frame dengan tabel bagian 2. Periksa timestamp tiap frame berurutan naik sekitar 0,033333 detik dengan toleransi satu tick timebase | Cari frame hilang atau ganda di sumber. Jangan menutupi kesalahan dengan interpolasi |
-| Periodisitas lima loop | Keadaan analitis t=0 dan t=T sama dalam toleransi numerik. Arah dan laju gerak juga berlanjut | Periksa fase, seed, satuan waktu, dan reset partikel |
-| Sambungan lima loop MP4 | Ukur selisih absolut rata-rata luminans tiap pasangan berurutan, termasuk 719→0. Tandai bila selisih sambungan >1,5× persentil 95 pasangan biasa. Periksa juga per area bergerak | Putar tiga kali dan langkah per frame melewati batas. Selidiki jeda saat nilai mendekati nol padahal tetangganya bergerak |
+| Waktu | 30/1 untuk semua video. Cocokkan 720 atau 9.000 frame dengan tabel bagian 2. Periksa timestamp tiap frame berurutan naik sekitar 0,033333 detik dengan toleransi satu tick timebase | Cari frame hilang atau ganda di sumber. Jangan menutupi kesalahan dengan interpolasi |
+| Periodisitas enam loop | Keadaan analitis t=0 dan t=T sama dalam toleransi numerik. Arah dan laju gerak juga berlanjut | Periksa fase, seed, satuan waktu, dan reset partikel |
+| Sambungan enam loop MP4 | Ukur selisih absolut rata-rata luminans tiap pasangan berurutan, termasuk 719→0. Tandai bila selisih sambungan >1,5× persentil 95 pasangan biasa. Periksa juga per area bergerak | Putar tiga kali dan langkah per frame melewati batas. Selidiki jeda saat nilai mendekati nol padahal tetangganya bergerak |
 | Mutu visual | Tidak ada pita warna mencolok, blok, halo, tepi kosong, moiré, tekstur merayap, gambar membeku, atau lonjakan cahaya | Perbaiki sumber atau kurangi detail yang terlalu halus. Bandingkan dua setelan kompresi pada lokasi sama |
 
-**Pemeriksaan dua klip sekali putar** — Putar Countdown tanpa seek dari awal hingga masuk Intro. Bandingkan setiap pergantian detik dengan rumus di bagian 4 dan periksa apakah angka terpotong, bergeser, atau tertinggal ketika diputar pada perangkat sasaran. Putar Ending dari Bridge dan Chorus. Pastikan frame 359 hitam, pemutar menahannya, dan frame pertama tidak muncul ulang.
+**Pemeriksaan Countdown dan Ending** — Putar Countdown tanpa seek dari awal hingga masuk Intro. Bandingkan setiap pergantian detik dengan rumus di bagian 4 dan periksa apakah angka terpotong, bergeser, atau tertinggal ketika diputar pada perangkat sasaran. Masuk ke Ending dari Bridge dan Chorus. Putar Ending selama tiga siklus tanpa dissolve di sambungan, lalu kembali ke Chorus. Pastikan tidak ada redup mendadak, hentakan, atau jeda.
 
 Ambang 1,5× adalah peringatan untuk ditinjau. Bila semua selisih amat kecil, gunakan penilaian visual dan periksa gerak lokal. Kesamaan piksel antara frame terakhir yang dikirim dan frame pertama dapat menunjukkan duplikasi. Loop juga bisa tersendat karena pemutar berhenti saat membuka file ulang. Bandingkan di dua pemutar untuk mengisolasi penyebabnya.
 
@@ -342,7 +343,7 @@ Ambang 1,5× adalah peringatan untuk ditinjau. Bila semua selisih amat kecil, gu
 
 ### Uji bersama operator
 
-Uji satu sesi 30 menit pada laptop kelas sasaran. Putar dari penyimpanan lokal, aktifkan pengulangan hanya pada lima loop, acak pergantian, lalu uji Ending dan Countdown sekali putar. Coba aplikasi yang akan disebut di toko, misalnya ProPresenter, EasyWorship, OBS, atau Resolume. Catat aplikasi dan versi, sistem operasi, GPU, resolusi keluaran, dropped frames, warna hitam, kelancaran cue, dan gangguan. Uji proyektor dengan lampu ruangan serta LED melalui kamera siaran bila tersedia. Batasi klaim kompatibilitas pada kombinasi yang sudah lulus.
+Uji satu sesi 30 menit pada laptop kelas sasaran. Putar dari penyimpanan lokal, aktifkan pengulangan hanya pada enam loop, acak pergantian termasuk Ending, lalu uji Countdown sekali putar. Coba aplikasi yang akan disebut di toko, misalnya ProPresenter, EasyWorship, OBS, atau Resolume. Catat aplikasi dan versi, sistem operasi, GPU, resolusi keluaran, dropped frames, warna hitam, kelancaran cue, dan gangguan. Uji proyektor dengan lampu ruangan serta LED melalui kamera siaran bila tersedia. Batasi klaim kompatibilitas pada kombinasi yang sudah lulus.
 
 Ajak tiga operator mencoba tanpa arahan lisan. Minta mereka menemukan Verse, beralih ke Chorus, mengulang Bridge, lalu menutup dengan Ending. Target awal setiap orang dapat memulai dalam dua menit tanpa salah memilih klip. Catat lokasi mereka berhenti, kemudian perbaiki nama file, panduan, atau visual. Simpan tabel hasil per versi.
 
@@ -366,18 +367,18 @@ Sesudah-Hujan_4K_v01/
     SH_03_Chorus_Loop_4K30_v01.mp4
     SH_04_Interlude_Loop_4K30_v01.mp4
     SH_05_Bridge_Loop_4K30_v01.mp4
-    SH_06_Ending_Once_4K30_v01.mp4
+    SH_06_Ending_Loop_4K30_v01.mp4
 ```
 
 Ketujuh MP4 adalah isi video lengkap. Tiga berkas teks mendampingi operator. Simpan trailer, sampel toko, materi promosi, prompt, source code, gambar mentah, dan hasil pemeriksaan di luar ZIP pembeli. Sebelum mengemas, cocokkan daftar nama dengan tujuh baris di atas. Buat checksum untuk video dan kedua panduan, kemas ZIP tanpa kompresi tambahan untuk MP4, lalu ekstrak ke folder kosong dan jalankan `sha256sum -c SHA256SUMS.txt` dari akar hasil ekstraksi. Uji nama dan jalur di Windows serta macOS.
 
 **Contoh isi BACA-DULU**
 
-> Ekstrak semua file ke penyimpanan lokal. Impor tujuh video dalam urutan nomor. Aktifkan Loop hanya untuk 01–05. Matikan Loop pada 00 dan 06. Siapkan 01 sebelum memulai 00 lima menit menjelang ibadah. Pindah langsung ke 01 tanpa fade pada detik ke-300. Untuk perpindahan antarbagian lagu, coba dissolve 1,2 detik. Pasang lirik di atas video 01–06. Tahan 02 saat pemimpin berbicara. Untuk penutup yang masih diulang, tunggu aba-aba terakhir sebelum memicu 06. Tahan frame hitam terakhir 06. Uji playback UHD dan perpindahan di komputer yang akan dipakai. Jika macet, periksa dukungan dekode H.264 4K, ruang disk, dan kebutuhan transkode aplikasi. Hubungi [kontak dukungan] dengan nama file, versi aplikasi, dan gejala.
+> Ekstrak semua file ke penyimpanan lokal. Impor tujuh video dalam urutan nomor. Aktifkan Loop untuk 01–06. Matikan Loop hanya pada 00. Siapkan 01 sebelum memulai 00 lima menit menjelang ibadah. Pindah langsung ke 01 tanpa fade pada detik ke-300. Untuk perpindahan antarbagian lagu, coba dissolve 1,2 detik. Pasang lirik di atas video 01–06. Tahan 02 saat pemimpin berbicara. Biarkan 06 berulang selama penutup. Saat ada aba-aba, pindah ke visual berikutnya atau lakukan fade manual. Uji playback UHD dan perpindahan di komputer yang akan dipakai. Jika macet, periksa dukungan dekode H.264 4K, ruang disk, dan kebutuhan transkode aplikasi. Hubungi [kontak dukungan] dengan nama file, versi aplikasi, dan gejala.
 
 ### Ukuran dan distribusi
 
-Perkiraan ukuran desimal dalam MB = durasi detik × bitrate rata-rata Mbit/s ÷ 8. Pada **rata-rata** 45 Mbit/s, satu loop sekitar 135 MB, Ending 67,5 MB, Countdown 1.687,5 MB, dan total sekitar **2,43 GB**. Angka ini hanya untuk perencanaan kapasitas. CRF menghasilkan bitrate variabel. Ukur ZIP sesungguhnya dan cantumkan ruang untuk arsip serta hasil ekstraksi.
+Perkiraan ukuran desimal dalam MB = durasi detik × bitrate rata-rata Mbit/s ÷ 8. Pada **rata-rata** 45 Mbit/s, satu loop sekitar 135 MB, enam loop 810 MB, Countdown 1.687,5 MB, dan total sekitar **2,50 GB**. Angka ini hanya untuk perencanaan kapasitas. CRF menghasilkan bitrate variabel. Ukur ZIP sesungguhnya dan cantumkan ruang untuk arsip serta hasil ekstraksi.
 
 Periksa batas per file, total file, penyimpanan, masa berlaku, serta jumlah unduhan di akun Mayar. Bila satu arsip terlalu besar, gunakan dua arsip mandiri dalam pembelian yang sama jika didukung, satu untuk lagu dan satu untuk Countdown. Jika Countdown sendiri melampaui batas, uji bitrate lebih rendah yang tetap lulus QA atau gunakan pengiriman privat yang didukung platform. Pertahankan resolusi dan jumlah video. Jangan membuka tautan berbayar ke publik.
 
@@ -404,9 +405,9 @@ Tentukan kebijakan tertulis sebelum menerbitkan. Contoh ruang lingkup untuk diba
 
 > **Sesudah Hujan — 7 video ibadah 4K UHD**
 >
-> Dari lima menit sebelum ibadah hingga nada terakhir, cahaya hangat di serambi membantu tim multimedia mengikuti alur lagu. Ulangi Intro, Verse, Chorus, Interlude, dan Bridge sesuai arahan pemimpin. Akhiri dengan Ending yang meredup ke hitam.
+> Dari lima menit sebelum ibadah hingga nada terakhir, cahaya hangat di serambi membantu tim multimedia mengikuti alur lagu. Ulangi Intro, Verse, Chorus, Interlude, Bridge, dan Ending sesuai arahan pemimpin. Ending tetap bergerak lembut selama doa penutup.
 >
-> Termasuk 5 loop masing-masing 24 detik, 1 Ending 12 detik dan 1 Countdown 05:00. Semua MP4 H.264 3840×2160, 30 fps, tanpa audio. Enam video lagu bersih dari lirik dan watermark. Countdown memuat angka. Ilustrasi dibuat dengan bantuan AI, dengan komposisi dan animasi yang dirancang untuk paket ini.
+> Termasuk 6 seamless loop masing-masing 24 detik dan 1 Countdown 05:00. Semua MP4 H.264 3840×2160, 30 fps, tanpa audio. Enam video lagu bersih dari lirik dan watermark. Countdown memuat angka. Ilustrasi dibuat dengan bantuan AI, dengan komposisi dan animasi yang dirancang untuk paket ini.
 >
 > Unduhan [ukuran aktual]. Lisensi [cakupan final]. Teruji di [perangkat dan aplikasi yang lulus]. Coba sampel UHD sebelum membeli. Panduan Bahasa Indonesia disertakan. Bantuan melalui [kontak resmi].
 
