@@ -21,7 +21,8 @@ Terapkan saat produksi diminta. Perintah di workflow adalah contoh untuk input d
 
 ## Warna dan kompresi
 
-- Nyatakan ruang warna sumber. Kompositkan cahaya dalam ruang linear bila sesuai, gunakan presisi yang memadai untuk gradasi, kemudian terapkan transfer output sekali. Contoh zscale di workflow mengasumsikan input sRGB opak full range. Konversi nilai dan tulis tag yang sesuai.
+- Lakukan [uji transfer A/B](LIGHTING.md#kalibrasi-ab-sebelum-produksi-massal) pada pemutar sasaran sebelum mengunci profil. Simpan kandidat di folder berbeda.
+- Nyatakan ruang warna sumber. Kompositkan cahaya dalam ruang linear bila sesuai, gunakan presisi yang memadai untuk gradasi, kemudian terapkan transfer output sekali. Kandidat A di workflow mengasumsikan input sRGB opak full range. Kandidat B hanya untuk pembandingan kompatibilitas yang terdokumentasi. Konversi nilai dan tulis tag yang sesuai.
 - Untuk distribusi awal, periksa MP4 H.264, 3840×2160, 30/1 CFR, SAR 1:1, progresif, yuv420p, primaries/transfer/matrix BT.709, rentang tv, tanpa audio. Pastikan frame pertama bisa didekode mandiri. Buat setiap MP4 dari sumber bersih.
 - Bandingkan dua setelan encode pada gradasi gelap, hujan atau detail terpadat, serta angka timer. Periksa puncak bitrate dan playback di mesin sasaran. Kurangi gangguan tekstur sebelum menambah bitrate tanpa batas. Jangan mengorbankan resolusi.
 - Simpan perintah aktual, log, ukuran, metadata, checksum dan catatan perbedaan warna. Hanya tandai file selesai setelah decode penuh dan pemeriksaan [QA](QA.md).

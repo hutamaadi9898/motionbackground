@@ -6,6 +6,8 @@
 
 Selesaikan kalimat “Saat jemaat sedang …, mereka melihat … yang bergerak karena …”. Contoh untuk doa malam, cahaya dari celah jendela jatuh pada lantai batu basah dan pecah karena tetes air. Kalimat ini menentukan sumber cahaya, material, dan gerak yang dibutuhkan.
 
+Terapkan [uji identitas](ANTI-GENERIC.md). Catat lima detail yang diamati dan keputusan desain dalam [panduan gaya](../templates/STYLE-BIBLE.md). Pertahankan bentuk besar berkontras rendah di tengah saat lirik hilang.
+
 1. Susun dua atau tiga alternatif secara tertulis. Bandingkan ruang lirik, keunikan bentuk, kesesuaian dengan suasana ibadah, dan potensi enam loop. Pilih satu dan catat alasannya.
 2. Tentukan bentuk dominan, sumber cahaya, kedalaman, dan palet. Mulai dari warna dasar, warna pendamping, dan satu aksen. Tentukan area yang boleh paling terang.
 3. Pilih satu gerak yang menjelaskan karakter material. Hilangkan partikel, flare, kabut, atau zoom yang bisa dicopot tanpa mengubah gagasan. Gerak sekunder harus memperjelas jarak, sumber cahaya, atau arah aliran.
@@ -15,7 +17,7 @@ Selesaikan kalimat “Saat jemaat sedang …, mereka melihat … yang bergerak k
 
 | Bagian | Yang perlu dirasakan | Keputusan desain | Tolak bila |
 |---|---|---|---|
-| Countdown | Siap berkumpul | Angka tetap, ruang di sekeliling jam bersih, suasana mengantar Intro | Ornamen melintas di atas angka |
+| Countdown | Siap berkumpul | Posisi angka tetap, ruang di sekeliling jam bersih, suasana mengantar Intro | Ornamen melintas di atas angka |
 | Intro | Undangan masuk | Gerak lembut dari pinggir membuka ruang dengan siklus yang menyambung | Setiap putaran seperti memulai acara lagi |
 | Verse | Tenang dan dekat | Satu perubahan lokal, pusat lapang untuk empat baris | Detail memotong bentuk huruf |
 | Chorus | Lebar dan penuh | Perluas cahaya ke sisi panggung, perkuat kedalaman | Seluruh layar memutih atau ritme memaksa tempo |
@@ -32,6 +34,8 @@ Selesaikan kalimat “Saat jemaat sedang …, mereka melihat … yang bergerak k
 - Coba dua baris, empat baris, serta bilingual. Lower third perlu diuji sendiri jika dijanjikan. Uji dalam warna, skala abu-abu, dan ukuran kecil agar arah perhatian tetap jelas.
 - Pada proyektor terang, periksa hilangnya detail di area gelap. Pada LED, cek tepi terang, garis halus dan pola berulang melalui kamera. Untuk layar lebar khusus, susun ulang ruang visual berdasarkan peta piksel panggung.
 - Utamakan kenyamanan. Hindari strobe, kilatan merah jenuh, zoom cepat, goyangan kamera, pola garis rapat, dan gerak berlawanan yang mendominasi seluruh bidang.
+
+Gunakan [koreografi gerak](MOTION-DESIGN.md) dan [simulasi panggung](STAGE-SIMULATION.md) untuk menentukan ukuran serta letak gerak yang tetap terlihat dari jauh.
 
 ## Sesuaikan dengan konteks gereja
 

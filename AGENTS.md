@@ -27,6 +27,10 @@ Berlaku untuk seluruh repositori. Tujuannya membantu jemaat membaca lirik dan me
 
 Profil awal distribusi memakai MP4 H.264, 30 fps konstan, progresif, SAR 1:1, yuv420p, BT.709 limited. Total satu putaran semua video 444 detik atau 13.320 frame. Jika brief mengubah durasi atau fps, hitung ulang jumlah frame, timer, ukuran, pengujian, label dan panduan. Dokumentasikan keputusan tanpa mengubah paket lain.
 
+### Profil alternatif Ending
+
+Pertahankan 24 detik sebagai profil awal. [Eksperimen 48 detik](rules/MOTION.md#uji-ending-24-dan-48-detik) hanya mengganti 06 jika manfaatnya terbukti. Kandidat panjang memiliki 1.440 frame, total paket 468 detik atau 14.040 frame. Pilih tepat satu Ending dan simpan kandidat lain secara privat.
+
 ## Aturan berdasarkan pekerjaan
 
 | Tugas | Baca terlebih dahulu | Bukti yang harus dihasilkan |
@@ -38,12 +42,16 @@ Profil awal distribusi memakai MP4 H.264, 30 fps konstan, progresif, SAR 1:1, yu
 | Review dan perbaikan | [Pengujian](rules/QA.md) | [Laporan QA](templates/QA-REPORT.md) dengan bukti per video |
 | Paket dan Mayar | [Distribusi](rules/DELIVERY.md) | Arsip terverifikasi, panduan operator dan draf toko |
 
+### Panduan peninjauan
+
+Mulai dari [standar mutu](rules/PREMIUM-STANDARDS.md). Isi [panduan gaya](templates/STYLE-BIBLE.md) berdasarkan [uji identitas](rules/ANTI-GENERIC.md). Gunakan [koreografi](rules/MOTION-DESIGN.md), [pencahayaan](rules/LIGHTING.md) dan [simulasi panggung](rules/STAGE-SIMULATION.md) untuk membandingkan rancangan. Lampirkan [lembar penilaian](templates/QUALITY-SCORECARD.md) ke laporan QA.
+
 ## Urutan keputusan
 
 - **Konsep** — Rumuskan satu gagasan visual yang khas. Tentukan pusat perhatian, ruang lirik, gerak pembeda, serta tiga hal yang sengaja ditiadakan.
-- **Produksi** — Setelah masuk lingkup produksi, uji Verse dan Chorus sebagai dua ekstrem lebih dahulu. Perbaiki masalah keterbacaan dan perpindahan sebelum memperbanyak pekerjaan. Uji Ending sejak awal bila struktur loop bersama berubah.
+- **Produksi** — Setelah masuk lingkup produksi, uji profil warna A/B di pemutar sasaran dan bandingkan Verse dengan Chorus sebelum produksi massal. Perbaiki masalah keterbacaan dan perpindahan sebelum memperbanyak pekerjaan. Uji Ending sejak awal bila struktur loop bersama berubah.
 - **Revisi** — Ulangi pengujian untuk setiap video dan transisi yang terpengaruh. Perubahan jam, shader bersama, manajemen warna atau encoder memerlukan pemeriksaan ulang seluruh keluaran terkait.
-- **Serah terima** — Laporkan file yang berubah, hasil pemeriksaan, asumsi dan bagian yang belum diuji. Pisahkan status rancangan, sudah dibuat, lolos QA, dan diterbitkan. Jangan menyebut kompatibilitas atau kualitas panggung tanpa bukti.
+- **Serah terima** — Laporkan file yang berubah, hasil pemeriksaan, asumsi dan bagian yang belum diuji. Bedakan tes wajib, tes yang menjadi syarat klaim tertentu, dan eksperimen opsional sesuai [aturan rilis](rules/QA.md#5-keputusan-akhir). Pisahkan status rancangan, sudah dibuat, lolos QA, dan diterbitkan. Jangan menyebut kompatibilitas atau kualitas panggung tanpa bukti.
 
 ## Menjaga repositori
 

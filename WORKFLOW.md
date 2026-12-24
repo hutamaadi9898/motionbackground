@@ -1,6 +1,6 @@
 # Motion background ibadah dari konsep hingga toko Mayar
 
-**Panduan produksi v1.1 · Bahasa Indonesia · 24 Desember 2026**
+**Panduan produksi v1.2 · Bahasa Indonesia · 24 Desember 2026**
 
 [Panduan agen dan aturan produksi](AGENTS.md) · [Brief paket](templates/PACK-BRIEF.md) · [Laporan pengujian](templates/QA-REPORT.md)
 
@@ -63,25 +63,29 @@ Harga di etalase tidak menunjukkan penjualan atau profit per paket. Bandingkan j
 
 Catat momen ibadah, jarak penonton, resolusi keluaran aktual, perangkat pemutar, jenis layar, warna lampu, posisi penyanyi, jumlah baris lirik, bahasa, dan kebutuhan siaran. Minta ukuran kanvas LED dalam piksel dari operator. Rasio 3:1 dan 32:9 perlu penataan tersendiri.
 
+Lampirkan [panduan gaya](templates/STYLE-BIBLE.md) dengan lima ciri dari pengamatan atau foto sendiri. Lakukan [uji siluet](rules/ANTI-GENERIC.md) dan [simulasi panggung](rules/STAGE-SIMULATION.md). Gunakan [standar mutu](rules/PREMIUM-STANDARDS.md) saat menyeleksi rancangan.
+
 ### Peta tujuh video
 
-Contoh koleksi **Sesudah Hujan** memakai satu lokasi, *Pelita di Serambi*. Pilih biru tinta `#0B1627`, hijau gelap `#164149`, tembaga `#BF7346`, dan gading `#FFE3B0`. Batasi gading pada sumber cahaya kecil. Kunci kamera, garis lantai pada 74% dari atas, tiang di kiri, kisi kayu tipis di kedua tepi luar, lampu sekunder kecil di kiri, serta jendela kecil di x=90%, y=36%. Pantulan berada di bawah jendela, makin menyebar dekat kamera. Semua ukuran piksel berikut untuk 4K.
+Contoh koleksi **Sesudah Hujan** memakai satu lokasi, *Pelita di Serambi*. Pilih biru tinta `#0B1627`, hijau gelap `#164149`, tembaga `#BF7346`, dan gading `#FFE3B0`. Batasi gading pada sumber cahaya kecil. Kunci kamera, garis lantai pada 74% dari atas, tiang di kiri, kisi kayu tipis di kedua tepi luar, lampu sekunder kecil di kiri, serta jendela kecil di x=82%, y=20%. Sisakan pantulan pada lis atap di y=5–24% agar gerak tetap terbaca saat lantai tertutup. Pantulan kedua di lantai berada di bawah jendela, makin menyebar dekat kamera. Semua ukuran piksel berikut untuk 4K.
 
 | File | Fungsi dan energi (1–5) | Gerak dan komposisi | Putar | Frame pada 30 fps |
 |---|---|---|---|---|
 | 00 Countdown | Menunggu ibadah · 2 | Jam besar di tengah. Pantulan pelan dan kabut tipis di luar angka. Tanpa logo atau musik. | Sekali 05:00 | 9.000 |
 | 01 Intro | Mengundang masuk · 2 | Garis keemasan merambat di kisi sisi luar bergiliran, memberi kesan membuka. Kembali ke keadaan awal tanpa layar gelap. | Loop 00:24 | 720 |
-| 02 Verse | Mendukung cerita · 1 | Satu sumber cahaya ±3%, satu kelompok riak maksimal 2 px. Pusat paling tenang untuk lirik panjang. | Loop 00:24 | 720 |
-| 03 Chorus | Membuka ruang · 5 | Cahaya melebar ke dua sisi, tiga kelompok riak hingga 6 px dan aksen tembaga. Pertahankan kontras pusat. | Loop 00:24 | 720 |
-| 04 Interlude | Memberi jeda instrumental · 3 | Jejak tetes menyapu lantai secara diagonal, satu arah mengikuti perspektif. Beri ruang bila pemimpin mulai berbicara. | Loop 00:24 | 720 |
+| 02 Verse | Mendukung cerita · 1 | Satu pantulan pendek menyusuri balok. Uji amplitudo 0,5% dan 1% lebar. Riak kecil pada lantai memberi tekstur. Pusat paling tenang untuk lirik panjang. | Loop 00:24 | 720 |
+| 03 Chorus | Membuka ruang · 5 | Dua bidang tembaga melebar ke sisi atap dengan tiga kelompok riak yang merambat. Pertahankan kontras pusat. | Loop 00:24 | 720 |
+| 04 Interlude | Memberi jeda instrumental · 3 | Tetes menyusuri bibir genting lalu menyapu lantai secara diagonal sesuai perspektif. Beri ruang bila pemimpin mulai berbicara. | Loop 00:24 | 720 |
 | 05 Bridge | Membangun ketegangan · 4 | Sinar sempit bertingkat bergerak naik di sisi luar, lalu larut bergiliran. Bedakan arah vertikal dari lebar Chorus. | Loop 00:24 | 720 |
-| 06 Ending | Menutup lagu · 1 | Cahaya tembaga menetap di ambang pintu. Pantulan lebar mengalun perlahan, tanpa hujan depan, klimaks berulang, atau fade ke hitam. | Loop 00:24 | 720 |
+| 06 Ending | Menutup lagu · 1 | Cahaya tembaga menetap di ambang pintu dan bawah balok. Pantulan lebar mengalun perlahan, tanpa hujan depan, klimaks berulang, atau fade ke hitam. | Loop 00:24 | 720 |
 
 Total **7 file, 444 detik, 13.320 frame** bila masing-masing diputar sekali. Keenam loop dapat diulang selama diperlukan. Biarkan Ending berjalan selama doa atau pengulangan bagian penutup. Operator bisa kembali ke Chorus atau melakukan fade manual saat mendapat aba-aba. Nomor file menunjukkan urutan pada panel operator, bukan urutan lagu yang wajib diikuti.
 
+**Opsi Ending panjang** — Ikuti [uji 24 dan 48 detik](rules/MOTION.md#uji-ending-24-dan-48-detik). Bila versi 48 detik terpilih, ubah hanya 06 menjadi 1.440 frame, total 468 detik dan 14.040 frame. Gunakan satu Ending dalam paket. Tabel dan teks toko berikut memakai profil awal.
+
 **Contoh pemakaian** — Countdown → Intro → Verse → Chorus → Verse → Chorus → Interlude → Bridge dua kali → Chorus → Ending. Mulai dengan dissolve 1,2 detik antarbagian lagu. Untuk Countdown, pindah tepat pada detik ke-300 ke Intro yang sudah dimuat. Hindari mengurangi waktu hitung karena transisi otomatis terlalu dini.
 
-**Uji sebelum memperbanyak pekerjaan** — Dahulukan Verse dan Chorus pada bagian paling gelap dan paling terang. Uji silang dari detik 7 dan 19 ke detik 0 karena operator dapat memicu klip kapan saja. Jika lirik sulit dibaca, ubah sumber cahaya dan masker lebih dahulu. Setelah dua ekstrem ini lulus, lanjutkan lima video lain. Semua bagian memakai kamera, geometri, dan seed dasar sama. Beri masing-masing satu ciri gerak yang bisa dikenali tanpa melihat nama file.
+**Uji sebelum memperbanyak pekerjaan** — Dahulukan Verse dan Chorus pada bagian paling gelap dan paling terang. Uji warna A/B, crop tengah 4:3, dan penutupan 30% bagian bawah. Uji silang dari detik 7 dan 19 ke detik 0 karena operator dapat memicu klip kapan saja. Jika lirik sulit dibaca, ubah sumber cahaya dan masker lebih dahulu. Setelah dua ekstrem ini lulus, lanjutkan lima video lain. Semua bagian memakai kamera, geometri, dan seed dasar sama. Beri masing-masing satu ciri gerak yang bisa dikenali tanpa melihat nama file.
 
 ## 3. Arah seni dan aset
 
@@ -97,7 +101,7 @@ Total **7 file, 444 detik, 13.320 frame** bila masing-masing diputar sekali. Kee
 | Urutan belakang ke depan | Sumber | Perlakuan |
 |---|---|---|
 | 00 Langit dan halaman | Gambar dasar tanpa objek depan | Bentangkan 8% melewati setiap sisi bila ada gerak kamera. Lengkapi area di balik objek. |
-| 10 Serambi | Ilustrasi perspektif tetap | Kunci garis lurus dan titik hilang. Tandai bidang jendela dan lantai dengan masker terpisah. |
+| 10 Serambi | Ilustrasi perspektif tetap | Kunci garis lurus dan titik hilang. Pisahkan masker jendela, lantai dan pantulan di bawah lis atap. |
 | 20 Lampu | Masker SVG mengikuti kaca | Hubungkan jendela, pantulan, dan cahaya pada tiang. Aktifkan lampu kiri secara terpisah saat Chorus. |
 | 30 Lantai | Shader pada bidang perspektif | Proyeksikan pantulan ke bidang lantai. Geser koordinat sampel dengan normal riak, kurangi distorsi ke arah jauh. |
 | 40 Udara | Partikel prosedural | Gambar hanya di area luar atap. Redupkan di depan zona lirik. |
@@ -111,15 +115,19 @@ Gunakan skill **imagegen** bawaan setelah produksi dimulai. Buat satu aset per p
 
 **A. Ilustrasi dasar**
 
+Rincian bahan di bawah adalah ilustrasi penulisan prompt. Sesuaikan dengan pengamatan yang tercatat di panduan gaya.
+
 ```text
 Use case: illustration-story
 Asset type: wide clean background plate for a church projection loop, landscape 16:9 for a 3840 by 2160 composition.
 An empty Indonesian veranda after tropical rain at blue hour, quiet painted realism.
 View from under a roof, fixed eye-level camera, one clear vanishing point.
-Straight timber post at far left, slender wooden slats at both outer edges,
-a small unlit wall lantern on the left and a small unlit window on the right,
-wet stone floor in the bottom quarter, distant soft garden beyond the porch.
-The central 70% is low-detail, deep ink blue and shaded teal, ready for white lyrics.
+A straight timber post at left with a pegged joint, overlapping clay tile ends,
+a shallow return under the eaves visible across the upper fifth of the image.
+An unlit wall lantern on the left, a small unlit window near x 82%, y 20%.
+A worn sill above wet stone slabs with narrow drainage grooves below.
+Broad low-contrast garden silhouettes connect the shaded teal and ink blue center.
+Keep the central lyric zone quiet and legible. Leave room for reflected light under the eaves.
 Subtle dry brush edges, believable scale, restrained contrast. Extend the architecture
 beyond the crop. Keep the floor free of bright reflections for later lighting.
 No people, lettering, logos, rain streaks, glow, lens flare or watermark.
@@ -186,7 +194,8 @@ Contoh kontrak satu pekerjaan dalam `scene.json` untuk Verse. Koordinat kotak be
   "lyricsBox": [0.15, 0.26, 0.85, 0.70],
   "lampCycles": 1,
   "rippleGroups": 1,
-  "ripplePx4K": 2,
+  "reflectionAmplitudeWidth": 0.005,
+  "waveCycles": 2,
   "showGuides": false,
   "showLyrics": false
 }
@@ -196,10 +205,10 @@ Contoh kontrak satu pekerjaan dalam `scene.json` untuk Verse. Koordinat kotak be
 
 Untuk 24 detik pada 30 fps, `N = 720`. Simpan tepat frame **0 sampai 719**. Frame 720 adalah posisi awal periode berikutnya dan hanya dipakai untuk pemeriksaan. Jika memakai 29,97 fps, gunakan rasio 30000/1001, pilih jumlah frame bulat, lalu hitung durasi aktual dari jumlah tersebut.
 
-Contoh logika waktu berikut mengasumsikan fungsi `drawScene` sudah tersedia. GSAP menggerakkan fase secara linear. Adegan mengubah fase menjadi gerak melingkar. [Dokumentasi Timeline.seek](https://gsap.com/docs/v3/GSAP/Timeline/seek%28%29/) menjelaskan posisi waktu dan penekanan callback.
+Contoh logika waktu berikut mengasumsikan fungsi `drawScene` dan objek `scene` dari JSON sudah tersedia. Parameternya memakai profil loop aktif. GSAP menggerakkan fase secara linear. Adegan mengubah fase menjadi gerak melingkar. [Dokumentasi Timeline.seek](https://gsap.com/docs/v3/GSAP/Timeline/seek%28%29/) menjelaskan posisi waktu dan penekanan callback.
 
 ```js
-const T = 24, fps = 30, N = T * fps
+const T = scene.seconds, fps = scene.fps, N = T * fps
 const clock = { phase: 0 }
 const timeline = gsap.timeline({ paused: true })
 timeline.to(clock, { phase: 1, duration: T, ease: "none" }, 0)
@@ -209,25 +218,31 @@ function renderFrame(i) {
   timeline.seek(i / fps, true)
   const angle = 2 * Math.PI * clock.phase
   drawScene({
-    lamp: 1 + 0.03 * Math.sin(angle),
+    lamp: 1 + 0.03 * Math.sin(scene.lampCycles * angle),
     mistSample: [Math.cos(angle), Math.sin(angle)],
-    ripple: Math.sin(2 * angle + 0.7),
+    reflectionOffsetPx: scene.width * scene.reflectionAmplitudeWidth * Math.sin(angle),
+    rippleAt: x => Math.sin(2 * Math.PI * 4 * x - scene.waveCycles * angle + 0.7),
     phase: clock.phase
   })
 }
 ```
 
+- `rippleAt(x)` memakai x ternormalisasi pada material lantai. Gunakan untuk normal air di dalam masker. Terapkan `reflectionOffsetPx` hanya pada pantulan lunak di lis atap. Lihat [koreografi](rules/MOTION-DESIGN.md).
 - Bangun daftar partikel sekali dari seed dan indeks stabil. Hindari `Math.random()`, `Date.now()`, akumulasi delta waktu, tween bebas, dan simulasi yang membutuhkan seluruh riwayat.
 - Untuk hujan, hitung umur normal `u = fract(k × phase + offset)` dengan `k` bulat positif. Gunakan lintasan turun dengan percepatan wajar. Sembunyikan reset di balik batas gambar atau alpha nol dengan kurva lembut pada kedua ujung. Gunakan pergeseran fase per tetes.
 - Untuk kabut, sampel noise 4D pada `(x, y, r cos θ, r sin θ)`. Untuk jejak cahaya, evaluasi posisi pada fase sebelumnya secara analitis dengan modulo positif. Jangan menggambar jejak menggunakan sisa piksel frame sebelumnya.
 - Variasikan frekuensi 1, 2, dan 3 siklus per periode dengan fase awal berbeda. Hindari semua layer mencapai puncak bersamaan. Pada versi musikal 120 BPM, 12 birama 4/4 berdurasi 24 detik. Jangan menjanjikan sinkronisasi live tanpa sistem pemicu.
-- Gunakan fase periodik yang sama untuk Intro hingga Ending. Pada Ending, pertahankan cahaya dan gerak halus melintasi sambungan 719→0. Serahkan fade terakhir kepada operator di aplikasi pemutar.
+- Gunakan rumus fase periodik yang sama untuk Intro hingga Ending dengan panjang masing-masing. Pada Ending, pertahankan cahaya dan gerak halus melintasi sambungan N−1→0 (719→0 atau 1439→0). Serahkan fade terakhir kepada operator di aplikasi pemutar.
 
 ### Countdown yang mengikuti waktu video
 
 Hitung waktu dari indeks frame master. Jam dibuat lewat teks kanvas, menggunakan font lokal berlisensi dengan angka tabular atau monospace. Kunci pusat dan lebar tanda titik dua agar jam tidak bergeser. Gunakan tinggi angka awal sekitar 340 px pada UHD. Uji pasangan angka terlebar. Semua klip lagu bersih dari teks. Hanya Countdown memuat angka permanen.
 
 ```js
+function introFrameForCountdown(i, total = 9000, period = 720) {
+  return ((i - total) % period + period) % period
+}
+
 function countdownLabel(i) {
   if (!Number.isInteger(i) || i < 0 || i >= 9000) throw new RangeError("frame")
   const left = 300 - Math.floor(i / 30)
@@ -244,14 +259,14 @@ function countdownLabel(i) {
 | 7.230–7.259 | 00:59 |
 | 8.970–8.999 | 00:01 |
 
-Pada waktu 05:00 berlalu, klip selesai. Tidak ada satu detik ekstra untuk 00:00. Atur pemutar ke lanjut Intro atau siapkan operator untuk memicunya. Jalankan satu kali penuh sebelum ibadah untuk memastikan tidak tertahan di 00:01. Gunakan periode latar 20 detik, yaitu fase `(i % 600) / 600` selama 15 putaran, sedangkan jam memakai `i` absolut. Samakan posisi, arah gerak, laju, dan warna latar pada batas virtual frame 9.000 dengan frame 0 Intro. Redam layer yang berbeda menjelang perpindahan. Jangan mengulang komposit yang sudah berisi angka.
+Pada waktu 05:00 berlalu, klip selesai. Tidak ada satu detik ekstra untuk 00:00. Atur pemutar ke lanjut Intro atau siapkan operator untuk memicunya. Jalankan satu kali penuh sebelum ibadah untuk memastikan tidak tertahan di 00:01. Panggil `renderFrame(introFrameForCountdown(i))` dengan konfigurasi Intro sebelum menggambar jam dari `i` absolut. Fase latar setara `((i + 360) % 720) / 720`. Countdown mulai pada frame Intro 360. Tiga frame terakhir memakai 717–719 dan berlanjut ke Intro 0–2. Samakan posisi, arah gerak, laju, dan warna latar pada batas virtual frame 9.000 dengan frame 0 Intro. Redam layer yang berbeda menjelang perpindahan. Jangan mengulang komposit yang sudah berisi angka.
 
 ### Prosedur penangkapan offline
 
 1. Buka halaman lokal di Chromium dengan dimensi target, skala perangkat 1, dan profil sRGB. Setel backing buffer kanvas sesuai dimensi output. Komposit akhir harus opak.
 2. Tunggu font, decoding gambar, upload tekstur dan kompilasi shader. Hentikan pekerjaan bila ada aset gagal atau konteks WebGL hilang. Pastikan kontrol dan simulasi lirik berada di luar kanvas ekspor.
 3. Gunakan pengendali Node seperti Playwright untuk memanggil fungsi per frame. Tunggu gambar selesai, baca kanvas segera dalam siklus gambar yang sama atau baca framebuffer khusus. Balik sumbu Y satu kali bila memakai pembacaan piksel WebGL mentah.
-4. Simpan PNG sRGB tanpa kehilangan kualitas, berurutan `000000.png` hingga `000719.png` untuk keenam loop atau `008999.png` untuk Countdown. Tunggu penulisan selesai sebelum maju. Rekam hash konfigurasi dan versi aset. Lanjutkan pekerjaan terputus hanya bila hash cocok.
+4. Simpan PNG sRGB tanpa kehilangan kualitas, berurutan `000000.png` hingga `000719.png` untuk loop 24 detik, `001439.png` untuk Ending 48 detik bila dipilih, atau `008999.png` untuk Countdown. Tunggu penulisan selesai sebelum maju. Rekam hash konfigurasi dan versi aset. Lanjutkan pekerjaan terputus hanya bila hash cocok.
 5. Periksa urutan acak, misalnya 350 → 1 → 350. Hasil 350 harus sama di lingkungan yang sama. Khusus loop, periksa juga fase 0 dan 1 tanpa memasukkan frame tes ke folder ekspor. Kerjakan satu video per folder bersih.
 6. Setelah produksi disetujui, mulai dengan delapan posisi merata dari Verse dan Chorus, kemudian uji kedua loop penuh di 4K. Satu urutan 720 frame UHD setara 23,89 GB RGBA mentah. Countdown sendiri mencapai 298,60 GB sebelum kompresi. Ukuran PNG aktual berbeda. Untuk ruang terbatas, proses per cue atau alirkan frame berurutan ke FFmpeg melalui pipe dengan backpressure. Jangan menyimpan semua frame di RAM.
 
@@ -273,14 +288,21 @@ Pada pemeriksaan awal, FFmpeg 9.0.2 di mesin kerja mencantumkan `libopenh264` da
 
 ### Contoh perintah untuk tahap produksi
 
-Jalankan kelak di Bash dari folder satu cue dengan subfolder `frames/`. Isi `cue` sesuai nama di tabel berkas. Pastikan jumlah dan urutan PNG cocok sebelum encode. Contoh hanya untuk input PNG **RGB sRGB opak, full range, 3840×2160**. Verifikasi profil sebelum memakai transformasi ini. Jika sumber sudah BT.709, sesuaikan transformasi agar tidak mengubah gamma dua kali.
+Jalankan kelak di Bash dari folder satu cue dengan subfolder `frames/`. Gunakan folder berbeda untuk setiap kandidat uji. Tetapkan `ending_seconds` dan `profile` dari keputusan di [laporan QA](templates/QA-REPORT.md). Isi `cue` sesuai nama di tabel berkas. Pastikan jumlah dan urutan PNG cocok sebelum encode. Contoh hanya untuk input PNG **RGB sRGB opak, full range, 3840×2160**. Verifikasi profil sebelum memakai transformasi ini. Jika sumber sudah BT.709, sesuaikan transformasi agar tidak mengubah gamma dua kali.
 
 ```bash
 set -euo pipefail
 cue="02_Verse"
+ending_seconds=24
+profile=A
+case "$ending_seconds" in
+  24|48) ;;
+  *) exit 2 ;;
+esac
 case "$cue" in
   00_Countdown) frames=9000; mode=Once ;;
-  01_Intro|02_Verse|03_Chorus|04_Interlude|05_Bridge|06_Ending) frames=720; mode=Loop ;;
+  01_Intro|02_Verse|03_Chorus|04_Interlude|05_Bridge) frames=720; mode=Loop ;;
+  06_Ending) frames=$((ending_seconds * 30)); mode=Loop ;;
   *) exit 2 ;;
 esac
 out="SH_${cue}_${mode}_4K30_v01.mp4"
@@ -293,12 +315,19 @@ else
   echo "Encoder H.264 belum tersedia" >&2
   exit 1
 fi
-vf='format=gbrp,zscale=matrixin=gbr:primariesin=bt709:transferin=iec61966-2-1:rangein=full:matrix=bt709:primaries=bt709:transfer=bt709:range=limited:dither=error_diffusion,format=yuv420p,setsar=1'
+case "$profile" in
+  A) input_trc=iec61966-2-1 ;;
+  B) input_trc=bt709 ;;
+  *) exit 2 ;;
+esac
+vf="format=gbrp,zscale=matrixin=gbr:primariesin=bt709:transferin=${input_trc}:rangein=full:matrix=bt709:primaries=bt709:transfer=bt709:range=limited:dither=error_diffusion,format=yuv420p,setsar=1"
 ffmpeg -n -v warning -xerror -framerate 30 -start_number 0 -i 'frames/%06d.png' \
   -map 0:v:0 -frames:v "$frames" -vf "$vf" "${enc[@]}" -fps_mode cfr \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
   -an -movflags +faststart "$out"
 ```
+
+Sebelum menerapkan profil ke seluruh paket, lakukan [perbandingan transfer A/B](rules/LIGHTING.md#kalibrasi-ab-sebelum-produksi-massal). Kandidat A mengonversi transfer sRGB ke BT.709. Kandidat B mempertahankan nilai kode sebagai eksperimen kompatibilitas. Pilih berdasarkan keluaran pemutar sasaran, dokumentasikan hasil lalu kunci satu profil.
 
 CRF 16 dan 45 Mbit/s adalah titik awal dua metode berbeda. Untuk x264, batas VBV awal 55 Mbit/s dengan buffer 110 Mbit perlu diuji pada laptop sasaran. Ukur puncak bitrate kedua encoder pada bagian dengan hujan terpadat. Pilih berdasarkan kualitas gradasi, detail, laju baca laptop dan ukuran hasil. Filter melakukan konversi warna, sedangkan tag memberi informasi ke pemutar. Uji tangga abu-abu dan biru `#0B1627` pada pemutar sasaran. Jika bayangan berubah, cek interpretasi transfer, rentang, dan pengaturan keluaran aplikasi sebelum mengubah grading. Dither di tahap akhir tidak dapat memulihkan detail yang sudah hilang di kanvas 8-bit.
 
@@ -317,21 +346,21 @@ ffprobe -v error -count_frames \
   -show_entries stream=index,time_base,codec_type,codec_name,width,height,pix_fmt,sample_aspect_ratio,field_order,avg_frame_rate,r_frame_rate,nb_read_frames,duration,color_space,color_transfer,color_primaries,color_range:format=duration,size \
   -of json "$out"
 ffprobe -v error -select_streams v:0 -show_frames \
-  -show_entries frame=best_effort_timestamp_time -of csv=p=0 "$out" > pts.csv
+  -show_entries frame=best_effort_timestamp_time,key_frame,pict_type -of json "$out" > frames-qa.json
 ffmpeg -v error -xerror -i "$out" -map 0:v:0 -f null -
 ```
 
 | Pemeriksaan | Syarat lulus internal | Jika gagal |
 |---|---|---|
 | Struktur | Satu stream H.264, tanpa audio, dimensi target, SAR 1:1, progresif, yuv420p, tag BT.709 dan rentang tv, tanpa error decode | Perbaiki profil dan ekspor ulang dari sumber |
-| Waktu | 30/1 untuk semua video. Cocokkan 720 atau 9.000 frame dengan tabel bagian 2. Periksa timestamp tiap frame berurutan naik sekitar 0,033333 detik dengan toleransi satu tick timebase | Cari frame hilang atau ganda di sumber. Jangan menutupi kesalahan dengan interpolasi |
+| Waktu | 30/1 untuk semua video. Cocokkan 720, 1.440 jika Ending panjang dipilih, atau 9.000 frame dengan tabel bagian 2. Periksa timestamp tiap frame berurutan naik sekitar 0,033333 detik dengan toleransi satu tick timebase | Cari frame hilang atau ganda di sumber. Jangan menutupi kesalahan dengan interpolasi |
 | Periodisitas enam loop | Keadaan analitis t=0 dan t=T sama dalam toleransi numerik. Arah dan laju gerak juga berlanjut | Periksa fase, seed, satuan waktu, dan reset partikel |
-| Sambungan enam loop MP4 | Ukur selisih absolut rata-rata luminans tiap pasangan berurutan, termasuk 719→0. Tandai bila selisih sambungan >1,5× persentil 95 pasangan biasa. Periksa juga per area bergerak | Putar tiga kali dan langkah per frame melewati batas. Selidiki jeda saat nilai mendekati nol padahal tetangganya bergerak |
+| Sambungan enam loop MP4 | Bandingkan sambungan N−1→0 di sumber dan MP4 secara terpisah. Kelompokkan pasangan MP4 sesuai keyframe aktual menurut [aturan QA](rules/QA.md#2-sambungan-enam-loop). Cek per area bergerak | Putar tiga kali dan langkah per frame melewati batas. Selidiki jeda saat nilai mendekati nol padahal tetangganya bergerak |
 | Mutu visual | Tidak ada pita warna mencolok, blok, halo, tepi kosong, moiré, tekstur merayap, gambar membeku, atau lonjakan cahaya | Perbaiki sumber atau kurangi detail yang terlalu halus. Bandingkan dua setelan kompresi pada lokasi sama |
 
-**Pemeriksaan Countdown dan Ending** — Putar Countdown tanpa seek dari awal hingga masuk Intro. Bandingkan setiap pergantian detik dengan rumus di bagian 4 dan periksa apakah angka terpotong, bergeser, atau tertinggal ketika diputar pada perangkat sasaran. Masuk ke Ending dari Bridge dan Chorus. Putar Ending selama tiga siklus tanpa dissolve di sambungan, lalu kembali ke Chorus. Pastikan tidak ada redup mendadak, hentakan, atau jeda.
+**Pemeriksaan Countdown dan Ending** — Putar Countdown tanpa seek dari awal hingga masuk Intro. Bandingkan setiap pergantian detik dengan rumus di bagian 4 dan periksa apakah angka terpotong, bergeser, atau tertinggal ketika diputar pada perangkat sasaran. Masuk ke Ending dari Bridge dan Chorus. Putar Ending minimal tiga siklus tanpa dissolve di sambungan. Uji juga keluar pada detik 127 ke Chorus dalam sesi terpisah. Pastikan tidak ada redup mendadak, hentakan, atau jeda.
 
-Ambang 1,5× adalah peringatan untuk ditinjau. Bila semua selisih amat kecil, gunakan penilaian visual dan periksa gerak lokal. Kesamaan piksel antara frame terakhir yang dikirim dan frame pertama dapat menunjukkan duplikasi. Loop juga bisa tersendat karena pemutar berhenti saat membuka file ulang. Bandingkan di dua pemutar untuk mengisolasi penyebabnya.
+Ambang 1,5× P95 per kelompok adalah peringatan untuk ditinjau. Bila semua selisih amat kecil, gunakan penilaian visual dan periksa gerak lokal. Kesamaan piksel antara frame terakhir yang dikirim dan frame pertama dapat menunjukkan duplikasi. Loop juga bisa tersendat karena pemutar berhenti saat membuka file ulang. Bandingkan di dua pemutar untuk mengisolasi penyebabnya.
 
 ### Uji lirik dan panggung
 
@@ -339,13 +368,14 @@ Ambang 1,5× adalah peringatan untuk ditinjau. Bila semua selisih amat kecil, gu
 2. Gunakan teks simulasi buatan sendiri, misalnya “Di tengah hujan kami berkumpul” dan “Together we sing in the rain”. Ukur posisi huruf sebenarnya dengan font yang dipakai operator. Periksa baris terpanjang, jarak baris, dan area tertutup kepala pemain.
 3. Ambil frame hasil decode dengan konversi BT.709 limited ke sRGB yang benar. Hitung luminans relatif dari RGB sRGB yang dilinearkan, `L = 0.2126R + 0.7152G + 0.0722B`. Untuk teks putih penuh, target internal `1.05 / (L_latar + 0.05) ≥ 4.5` berarti `L_latar ≤ 0.1833`. Uji piksel paling terang di bawah masker huruf pada **setiap frame**. Catat juga peta titik terang di seluruh zona agar aman ketika kata berganti.
 4. Jika gagal, pindahkan sumber cahaya atau kurangi intensitas setempat dengan masker luas yang tepinya lembut. Periksa kembali MP4 termasuk Verse↔Chorus, Interlude→Bridge, Bridge→Chorus dan Chorus→Ending. Hindari strobe, kilatan merah jenuh dan pulsa terang satu layar. Tolak versi yang menimbulkan kedipan mengganggu.
-5. Gunakan [pedoman kontras W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) dan [pedoman kilatan](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) sebagai acuan desain. Angka digital tidak menjamin keterbacaan proyektor di ruangan terang. Duduk di baris belakang dan baca saat musik berjalan. Perhatikan Verse selama 10 detik tanpa teks. Jika gerak tidak terlihat setelah proyeksi, perluas bidang pantulan dan naikkan amplitudo sedikit demi sedikit lalu ulangi uji kontras.
+5. Uji [kontras ruang](rules/STAGE-SIMULATION.md#perkiraan-kontras-ruang) untuk a=0,05 dan 0,20 secara terpisah dari target digital. Ukur [perubahan luminans](rules/LIGHTING.md#pergantian-energi) pada cut dan dissolve.
+6. Gunakan [pedoman kontras W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) dan [pedoman kilatan](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) sebagai acuan desain. Angka digital tidak menjamin keterbacaan proyektor di ruangan terang. Untuk klaim ruang nyata, duduk di baris belakang dan baca saat musik berjalan. Perhatikan Verse selama 10 detik tanpa teks. Jika gerak tidak terlihat setelah proyeksi, perluas bidang pantulan dan naikkan amplitudo sedikit demi sedikit lalu ulangi uji kontras.
 
 ### Uji bersama operator
 
-Uji satu sesi 30 menit pada laptop kelas sasaran. Putar dari penyimpanan lokal, aktifkan pengulangan hanya pada enam loop, acak pergantian termasuk Ending, lalu uji Countdown sekali putar. Coba aplikasi yang akan disebut di toko, misalnya ProPresenter, EasyWorship, OBS, atau Resolume. Catat aplikasi dan versi, sistem operasi, GPU, resolusi keluaran, dropped frames, warna hitam, kelancaran cue, dan gangguan. Uji proyektor dengan lampu ruangan serta LED melalui kamera siaran bila tersedia. Batasi klaim kompatibilitas pada kombinasi yang sudah lulus.
+Uji satu sesi 30 menit pada laptop kelas sasaran. Putar dari penyimpanan lokal, aktifkan pengulangan hanya pada enam loop, acak pergantian termasuk Ending, lalu uji Countdown sekali putar. Coba aplikasi yang akan disebut di toko, misalnya ProPresenter, EasyWorship, OBS, atau Resolume. Catat aplikasi dan versi, sistem operasi, GPU, resolusi keluaran, dropped frames, warna hitam, kelancaran cue, dan gangguan. Untuk klaim terkait, uji proyektor dengan lampu ruangan atau LED melalui kamera siaran. Batasi klaim kompatibilitas pada kombinasi yang sudah lulus.
 
-Ajak tiga operator mencoba tanpa arahan lisan. Minta mereka menemukan Verse, beralih ke Chorus, mengulang Bridge, lalu menutup dengan Ending. Target awal setiap orang dapat memulai dalam dua menit tanpa salah memilih klip. Catat lokasi mereka berhenti, kemudian perbaiki nama file, panduan, atau visual. Simpan tabel hasil per versi.
+Lakukan [tes wajib dan tes bersyarat](rules/QA.md#5-keputusan-akhir). Untuk pilot yang lebih luas, ajak tiga operator mencoba tanpa arahan lisan. Minta mereka menemukan Verse, beralih ke Chorus, mengulang Bridge, lalu menutup dengan Ending. Target awal setiap orang dapat memulai dalam dua menit tanpa salah memilih klip. Catat lokasi mereka berhenti, kemudian perbaiki nama file, panduan, atau visual. Simpan tabel hasil per versi.
 
 | ID / hash | Perangkat dan aplikasi | Frame dan warna | Sambungan | Kontras terburuk dan frame | Pergantian | Keputusan |
 |---|---|---|---|---|---|---|
@@ -378,7 +408,7 @@ Ketujuh MP4 adalah isi video lengkap. Tiga berkas teks mendampingi operator. Sim
 
 ### Ukuran dan distribusi
 
-Perkiraan ukuran desimal dalam MB = durasi detik × bitrate rata-rata Mbit/s ÷ 8. Pada **rata-rata** 45 Mbit/s, satu loop sekitar 135 MB, enam loop 810 MB, Countdown 1.687,5 MB, dan total sekitar **2,50 GB**. Angka ini hanya untuk perencanaan kapasitas. CRF menghasilkan bitrate variabel. Ukur ZIP sesungguhnya dan cantumkan ruang untuk arsip serta hasil ekstraksi.
+Perkiraan ukuran desimal dalam MB = durasi detik × bitrate rata-rata Mbit/s ÷ 8. Pada **rata-rata** 45 Mbit/s, satu loop sekitar 135 MB, enam loop 810 MB, Countdown 1.687,5 MB, dan total sekitar **2,50 GB**. Untuk Ending 48 detik, estimasi file 06 menjadi 270 MB dan total sekitar 2,63 GB. Angka ini hanya untuk perencanaan kapasitas. CRF menghasilkan bitrate variabel. Ukur ZIP sesungguhnya dan cantumkan ruang untuk arsip serta hasil ekstraksi.
 
 Periksa batas per file, total file, penyimpanan, masa berlaku, serta jumlah unduhan di akun Mayar. Bila satu arsip terlalu besar, gunakan dua arsip mandiri dalam pembelian yang sama jika didukung, satu untuk lagu dan satu untuk Countdown. Jika Countdown sendiri melampaui batas, uji bitrate lebih rendah yang tetap lulus QA atau gunakan pengiriman privat yang didukung platform. Pertahankan resolusi dan jumlah video. Jangan membuka tautan berbayar ke publik.
 
@@ -403,13 +433,15 @@ Tentukan kebijakan tertulis sebelum menerbitkan. Contoh ruang lingkup untuk diba
 
 ### Draf penawaran untuk digunakan sesudah lulus uji
 
+Jika Ending 48 detik terpilih, sesuaikan jumlah per durasi mengikuti [panduan distribusi](rules/DELIVERY.md).
+
 > **Sesudah Hujan — 7 video ibadah 4K UHD**
 >
 > Dari lima menit sebelum ibadah hingga nada terakhir, cahaya hangat di serambi membantu tim multimedia mengikuti alur lagu. Ulangi Intro, Verse, Chorus, Interlude, Bridge, dan Ending sesuai arahan pemimpin. Ending tetap bergerak lembut selama doa penutup.
 >
 > Termasuk 6 seamless loop masing-masing 24 detik dan 1 Countdown 05:00. Semua MP4 H.264 3840×2160, 30 fps, tanpa audio. Enam video lagu bersih dari lirik dan watermark. Countdown memuat angka. Ilustrasi dibuat dengan bantuan AI, dengan komposisi dan animasi yang dirancang untuk paket ini.
 >
-> Unduhan [ukuran aktual]. Lisensi [cakupan final]. Teruji di [perangkat dan aplikasi yang lulus]. Coba sampel UHD sebelum membeli. Panduan Bahasa Indonesia disertakan. Bantuan melalui [kontak resmi].
+> Unduhan [ukuran aktual]. Lisensi [cakupan final]. Teruji di [perangkat, aplikasi dan kondisi ruang yang lulus]. Coba sampel UHD sebelum membeli. Panduan Bahasa Indonesia disertakan. Bantuan melalui [kontak resmi].
 
 **Hipotesis harga awal** — Uji Rp149.000 untuk satu lokasi setelah pilot berhasil. Nilai jual yang perlu dibuktikan ialah kesiapan tujuh bagian dalam satu ibadah. Tanyakan kepada operator apakah Countdown, pergantian antarbagian, dan waktu penyiapan cukup bernilai pada harga tersebut. Hitung pendapatan bersih per transaksi setelah biaya aktual dan biaya dukungan. Bagi biaya produksi dengan margin kontribusi positif, lalu bulatkan ke atas untuk mengetahui jumlah pembelian menuju impas. Jangan menganggap harga pesaing sebagai bukti permintaan.
 

@@ -13,6 +13,8 @@
 
 ## Urutan produksi aset
 
+Sebelum menulis prompt, isi [lima pengamatan](ANTI-GENERIC.md) dan pilih ciri yang membentuk siluet. Identifikasi bentuk berkontras rendah yang tetap terlihat saat lirik tidak tampil.
+
 1. Buat daftar layer dari belakang ke depan. Untuk setiap layer, catat fungsi, batas gerak, objek yang menutupinya, kebutuhan transparansi dan ukuran tampilan maksimum dalam piksel.
 2. Buat satu acuan orisinal setelah tahap pembuatan gambar diizinkan. Simpan aslinya. Gunakan acuan itu untuk menyelaraskan aset berikutnya. Pelajari prinsip umum dari referensi pasar tanpa menyalin komposisi khas, frame, identitas merek, atau aset unduhan.
 3. Pisahkan latar bersih, objek depan, permukaan penerima bayangan, dan masker cahaya yang akan bergerak. Lengkapi area tersembunyi. Lebihkan tepi setidaknya sejauh perpindahan maksimum ditambah jangkauan blur atau distorsi.
@@ -27,7 +29,8 @@ Asset type: [satu layer, rasio, skala layar, kebutuhan alfa]
 Scene: [subjek orisinal, tempat, bahan, momen ibadah]
 Camera: [perspektif, garis horizon, posisi objek dan margin gerak]
 Light: [sumber, arah, warna, kualitas bayangan]
-Composition: [ruang lirik, batas highlight, daerah yang tertutup]
+Observed details: [ciri asli terpilih dan pengaruhnya pada struktur]
+Composition: [ruang lirik, bidang tenang, batas highlight, daerah yang tertutup]
 Keep: [ciri yang harus sama dengan acuan milik sendiri]
 Avoid: lettering, logos, watermarks, baked-in movement, [larangan spesifik]
 ```
